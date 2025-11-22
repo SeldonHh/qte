@@ -1,0 +1,184 @@
+[gd_scene load_steps=6 format=3 uid="uid://e33d0ags7lat"]
+
+[ext_resource type="Script" uid="uid://cmrlbp0117bib" path="res://scenes/qte_event.gd" id="1_yri0x"]
+[ext_resource type="Texture2D" uid="uid://gvnnp8217wc4" path="res://assets/shield.png" id="2_7ysa8"]
+[ext_resource type="Texture2D" uid="uid://dkktl7hs3rt1w" path="res://assets/little_shield.png" id="2_oaf84"]
+[ext_resource type="Texture2D" uid="uid://dehlr73cr7da0" path="res://assets/white.png" id="3_7ysa8"]
+[ext_resource type="Texture2D" uid="uid://bk30kutk48apf" path="res://assets/green.png" id="4_oaf84"]
+
+[node name="Qte_event" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yri0x")
+
+[node name="reactionContainer" type="ColorRect" parent="."]
+visible = false
+clip_contents = true
+custom_minimum_size = Vector2(700, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -16.0
+offset_right = 350.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BlockZone" type="ColorRect" parent="reactionContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = 112.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 0.39607844, 1)
+
+[node name="DodgeZone" type="ColorRect" parent="reactionContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.0
+offset_right = 20.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 1, 0.18039216, 1)
+
+[node name="Bar" type="ColorRect" parent="reactionContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 8.599991
+offset_bottom = 16.0
+grow_vertical = 2
+color = Color(0.654902, 0, 0, 1)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="reactionContainer"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(0, 0, 0, 1)
+border_width = 8.0
+editor_only = false
+
+[node name="Tank" type="TextureButton" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_oaf84")
+texture_pressed = ExtResource("2_oaf84")
+texture_hover = ExtResource("2_7ysa8")
+stretch_mode = 5
+
+[node name="Tank_ProgressBar" type="TextureProgressBar" parent="Tank"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.075
+anchor_right = 1.2
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+fill_mode = 3
+nine_patch_stretch = true
+texture_under = ExtResource("3_7ysa8")
+texture_progress = ExtResource("4_oaf84")
+
+[node name="ReferenceRect" type="ReferenceRect" parent="Tank/Tank_ProgressBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(0, 0, 0, 1)
+border_width = 4.0
+editor_only = false
+
+[node name="WarriorContainer" type="ColorRect" parent="."]
+clip_contents = true
+custom_minimum_size = Vector2(700, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -16.0
+offset_right = 350.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WarriorHitZone" type="ColorRect" parent="WarriorContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = 112.0
+offset_bottom = 16.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.69, 0, 0, 1)
+
+[node name="ReferenceRect" type="ReferenceRect" parent="WarriorContainer"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(0, 0, 0, 1)
+border_width = 8.0
+editor_only = false
+
+[connection signal="pressed" from="Tank" to="." method="_on_tank_pressed"]
